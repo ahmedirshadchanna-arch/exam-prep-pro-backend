@@ -72,7 +72,8 @@ def parse_excel(file_path, domain_name, db_path):
 
             # 5. Content Block (with AO1-AO100 validation)
             # Ensure AO tag matches the 100-level taxonomy (AO1 - AO100)
-            ao_match = re.search(r'AO([1-9][0-9]?|100)', ao_raw)
+            # Try 100 first, and reject out-of-range numbers such as AO101
+            ao_match = re.search(r'AO(100|[1-9][0-9]?)(?![0-9])', ao_raw)
             ao_level = ao_match.group(0) if ao_match else "AO1"
 
             cursor.execute("INSERT INTO content_blocks (objective_id, type, content, ao_level) VALUES (?, ?, ?, ?)", 
