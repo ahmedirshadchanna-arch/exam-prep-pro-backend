@@ -4,7 +4,7 @@ A curriculum engine that imports a subject's syllabus from an Excel file and ser
 
 ## How it works
 
-1. You upload an Excel file for a subject (for example, Physics).
+1. You log in and upload an Excel file for a subject (for example, Physics).
 2. A Python parser reads it with pandas and stores it in SQLite.
 3. The API returns the subject's strands.
 
@@ -26,8 +26,23 @@ Data is organised as: subject → strand → competency → learning objective �
 
 | Method | Path | Description |
 | --- | --- | --- |
-| `POST` | `/api/domain/import` | Form upload with `excel_file` and `domain` |
+| `POST` | `/api/auth/login` | JSON body with `username` and `password`; returns a token |
+| `POST` | `/api/auth/logout` | Cancels the token (login required) |
+| `POST` | `/api/domain/import` | Form upload with `excel_file` and `domain` (login required) |
 | `GET` | `/api/curriculum/:domain` | Strands for a subject |
+
+The import accepts one `.xlsx` file of up to 5 MB.
+
+## Accounts and login
+
+There is no public sign-up. Every account can import.
+
+- **First account:** set the `ADMIN_USERNAME` and `ADMIN_PASSWORD` (12–200 characters) environment variables before starting the server.
+- **More accounts, or a password reset:** run `node create-user.js <username>` and type the password when asked.
+
+Send the token from the login response as `Authorization: Bearer <token>`. It lasts 8 hours. Five failed logins block further attempts for 15 minutes. Use HTTPS in production.
+
+Accounts are stored in `curriculum.db`, so keep that file on persistent storage.
 
 ## Run locally
 
