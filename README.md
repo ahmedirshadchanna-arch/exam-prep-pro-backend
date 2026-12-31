@@ -59,3 +59,7 @@ The server runs on `http://localhost:3000`, or the port set in `PORT`.
 ## Built with
 
 Node.js · Express · Python · pandas · SQLite · Docker
+
+## Licence
+
+MIT: see LICENSE.
